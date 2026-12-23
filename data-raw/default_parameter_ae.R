@@ -16,7 +16,7 @@ default_parameter_ae <- list(
   rel = adam_mapping(
     name = "rel",
     label = "drug-related adverse events",
-    subset = quote(toupper(AREL) == "RELATED"),
+    subset = quote(AREL == "Y"),
     var = "AEDECOD",
     soc = "AEBODSYS",
     seq = 200,
@@ -216,7 +216,7 @@ default_parameter_ae <- list(
   noninj0rel = adam_mapping(
     name = "noninj0rel",
     label = "drug-related non-injection-site",
-    subset = quote((toupper(AECAT) == "I" | is.na(AECAT)) & AREL == "Y"),
+    subset = quote((toupper(AECAT) != "I" | is.na(AECAT)) & AREL == "Y"),
     var = "AEDECOD",
     soc = "AEBODSYS",
     seq = 251,
